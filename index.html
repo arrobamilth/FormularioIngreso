@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ingreso — Formulario bonito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark blue */
+      --card:#0b1220;
+      --accent:#7c5cff;
+      --accent-2:#23d5ab;
+      --muted:rgba(255,255,255,0.6);
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --input-height:44px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1000px 600px at 10% 10%, rgba(124,92,255,0.12), transparent),
+                  radial-gradient(800px 500px at 90% 90%, rgba(35,213,171,0.06), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .card{
+      width:100%;
+      max-width:420px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .logo{
+      width:48px;height:48px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent), var(--accent-2));
+      display:flex;align-items:center;justify-content:center;
+      box-shadow: 0 6px 18px rgba(124,92,255,0.18);
+      font-weight:700;font-size:20px;color:white;
+    }
+    h1{font-size:20px;margin:0 0 2px 0}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    form{margin-top:18px}
+    .field{
+      margin-bottom:12px;
+    }
+    label{
+      display:block;font-size:12px;margin-bottom:6px;color:var(--muted);
+    }
+
+    .input{
+      height:var(--input-height);
+      display:flex;align-items:center;gap:10px;padding:8px 12px;
+      background:var(--glass);border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .input input{
+      background:transparent;border:0;outline:none;color:inherit;font-size:14px;width:100%;
+    }
+    .input svg{opacity:0.9}
+
+    .row{display:flex;gap:10px}
+
+    .actions{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+    .remember{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+    .btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      border:0;padding:11px 16px;border-radius:10px;color:white;font-weight:600;cursor:pointer;
+      box-shadow: 0 8px 20px rgba(35,213,171,0.06);
+    }
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);font-weight:600}
+
+    .helper{font-size:12px;color:var(--muted);margin-top:14px;text-align:center}
+    .helper a{color:inherit;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,0.04)}
+
+    .footer-note{font-size:11px;color:rgba(255,255,255,0.04);margin-top:18px;padding-top:12px;border-top:1px dashed rgba(255,255,255,0.02);text-align:center}
+
+    /* small screens */
+    @media (max-width:420px){
+      .card{padding:18px}
+      .logo{width:42px;height:42px}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="brand">
+      <div class="logo">AT</div>
+      <div>
+        <h1>Bienvenido</h1>
+        <p class="lead">Ingresa a tu cuenta — rápido y seguro</p>
+      </div>
+    </div>
+
+    <form id="loginForm" autocomplete="on" novalidate>
+      <div class="field">
+        <label for="email">Correo electrónico</label>
+        <div class="input">
+          <!-- mail icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M3 7.5v9A2.5 2.5 0 0 0 5.5 19h13a2.5 2.5 0 0 0 2.5-2.5v-9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M21 7.5L12.8 13.2a2 2 0 0 1-2.6 0L3 7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <input id="email" name="email" type="email" placeholder="tucorreo@ejemplo.com" required aria-required="true">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <div class="input">
+          <!-- lock icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <rect x="3" y="11" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></rect>
+            <path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <input id="password" name="password" type="password" placeholder="••••••••" required minlength="6" aria-required="true">
+          <button id="togglePwd" type="button" title="Mostrar contraseña" style="background:none;border:0;padding:6px;margin-left:4px;cursor:pointer;color:var(--muted);font-size:13px">Mostrar</button>
+        </div>
+      </div>
+
+      <div class="row actions">
+        <label class="remember"><input type="checkbox" name="remember"> Recuérdame</label>
+        <a class="forgot" href="#" style="color:var(--muted);font-size:13px;text-decoration:none">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:10px;align-items:center">
+        <button class="btn" type="submit">Iniciar sesión</button>
+        <button class="btn secondary" type="button" onclick="fillDemo()">Prueba</button>
+      </div>
+
+      <p class="helper">¿No tienes cuenta? <a href="#">Crea una gratis</a></p>
+
+      <p class="footer-note">Conexión segura • Protección de datos • Versión demo</p>
+    </form>
+
+  </main>
+
+  <script>
+    // Toggle password visibility
+    const pwd = document.getElementById('password');
+    const toggle = document.getElementById('togglePwd');
+    toggle.addEventListener('click', ()=>{
+      const isPwd = pwd.type === 'password';
+      pwd.type = isPwd? 'text' : 'password';
+      toggle.textContent = isPwd? 'Ocultar' : 'Mostrar';
+      toggle.setAttribute('aria-pressed', String(isPwd));
+    });
+
+    // Simple client-side validation + demo submit
+    const form = document.getElementById('loginForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!form.reportValidity()) return;
+      // Simula envío
+      const btn = form.querySelector('.btn');
+      btn.disabled = true; btn.style.opacity = 0.8; btn.textContent = 'Ingresando...';
+      setTimeout(()=>{
+        alert('¡Bienvenido! (simulación)');
+        btn.disabled = false; btn.style.opacity = 1; btn.textContent = 'Iniciar sesión';
+      },900);
+    });
+
+    // rellena con datos de demo
+    function fillDemo(){
+      document.getElementById('email').value = 'usuario@demo.com';
+      document.getElementById('password').value = 'demopass';
+    }
+  </script>
+</body>
+</html>
